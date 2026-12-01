@@ -57,10 +57,10 @@ def export(path, teams, main, variants, cands, cand_list, meta_list, R, st, net=
         gnames,RG,order=gbl; ai={k:i for i,(s,k) in enumerate(cand_list) if s=='anti'}
         QG=np.where(RG<=500,RG//4,np.maximum(126,np.round(RG/4))).astype(np.uint8)
         G=dict(idx=[ai[n] for n in gnames],rank=[ai[n] for n in order if n in ai])
-        gbljs='const GBL='+json.dumps(G,separators=(',',':'))+';\nconst RGB64="'+base64.b64encode(QG.tobytes()).decode()+'";\n'
+        gbljs='var GBL='+json.dumps(G,separators=(',',':'))+';\nvar RGB64="'+base64.b64encode(QG.tobytes()).decode()+'";\n'
     import pve_build
     from simcore import GM
     pvgm=pve_build.gm_subset(GM,list(sp.keys()))  # PvPoke-format data for the in-browser PvPoke engine
-    gbljs+='const PVGM='+json.dumps(pvgm,separators=(',',':'),ensure_ascii=False)+';\n'
-    open(path,'w',encoding='utf-8').write(gbljs+'const DATA='+js+';\nconst I18N_NAMES='+json.dumps(names_l10n,ensure_ascii=False,separators=(',',':'))+';\nconst RB64="'+base64.b64encode(Q.tobytes()).decode()+'";\n')
+    gbljs+='var PVGM='+json.dumps(pvgm,separators=(',',':'),ensure_ascii=False)+';\n'
+    open(path,'w',encoding='utf-8').write(gbljs+'var DATA='+js+';\nvar I18N_NAMES='+json.dumps(names_l10n,ensure_ascii=False,separators=(',',':'))+';\nvar RB64="'+base64.b64encode(Q.tobytes()).decode()+'";\n')
     return len(js)

@@ -597,9 +597,9 @@ function labCompute(tok){
 const TEAMS=DATA.T;
 const teamLabel=(t)=>`${t[0]} #${t[1]} ${t[2]}${t[3]?' (Day 2)':''}`;
 let oppMode='real',oppIdx=0,oppCustom=['','','','','',''];
-try{const o=JSON.parse(localStorage.getItem('gl_opp')||'null');if(o){oppMode=o.m||'real';oppIdx=o.i||0;oppCustom=o.c||oppCustom;}}catch(e){}
+try{const o=JSON.parse(localStorage.getItem('gl_opp')||'null');if(o){oppMode=o.m||'real';oppIdx=(o.s||'')===(typeof SEASON_NAME!=='undefined'?SEASON_NAME:'')?(o.i||0):0;if(!(oppIdx<TEAMS.length))oppIdx=0;oppCustom=o.c||oppCustom;}}catch(e){}
 if(!localStorage.getItem||oppIdx===0){const lastEv=DATA.ev[DATA.ev.length-1][0];const k=TEAMS.findIndex(t=>t[0]===lastEv&&t[1]===1);if(k>=0&&!oppIdx)oppIdx=k;}
-function saveOpp(){try{localStorage.setItem('gl_opp',JSON.stringify({m:oppMode,i:oppIdx,c:oppCustom}));}catch(e){}}
+function saveOpp(){try{localStorage.setItem('gl_opp',JSON.stringify({m:oppMode,i:oppIdx,c:oppCustom,s:typeof SEASON_NAME!=='undefined'?SEASON_NAME:''}));}catch(e){}}
 function oppUnits(){if(oppMode==='real')return TEAMS[oppIdx][4].filter(m=>m[1]).map(m=>({name:m[0],sid:m[1],f:m[2],c:m[3]}));
   return oppCustom.map(fromDisp).filter(n=>n&&defaultMoves(n)).map(n=>{const d=defaultMoves(n);return {name:n,sid:sidOf(n),f:d.f,c:d.c};});}
 function combos(n,k){const out=[];const rec=(s,p)=>{if(p.length===k){out.push(p.slice());return;}for(let i=s;i<n;i++){p.push(i);rec(i+1,p);p.pop();}};rec(0,[]);return out;}
@@ -2427,7 +2427,9 @@ $('opb').addEventListener('toggle',()=>{if($('opb').open){OPP.render();setTimeou
 
 $('teamNames').innerHTML=TEAMS.map(t=>`<option value="${esc(teamLabel(t))}">`).join('');
 
-const subLine=()=>{$('sub').textContent=T('Great League · 2027 regionals · {n} teams · {d} Day 2 · {ev}',{n:NT,d:ND,ev:DATA.ev.map(e=>e[0]).join(', ')});};subLine();
+const SEASON=typeof SEASON_NAME!=='undefined'?SEASON_NAME:'';
+const subLine=()=>{$('sub').textContent=T('Great League · {season} · {n} teams · {d} Day 2 · {ev}',{season:SEASON||T('2027 regionals'),n:NT,d:ND,ev:DATA.ev.map(e=>e[0]).join(', ')});const sel=$('seasonSel');if(sel&&typeof SEASONS!=='undefined'&&SEASONS.length>1){sel.innerHTML=SEASONS.slice().reverse().map(x=>`<option value="${esc(x.name)}"${x.n?'':' disabled'}${x.name===SEASON?' selected':''}>${esc(x.name)}${x.n?'':' · '+esc(T('no results yet'))}</option>`).join('');sel.closest('label').hidden=false;}};subLine();
+$('seasonSel').addEventListener('change',e=>{try{localStorage.setItem('gl_season',e.target.value);}catch(err){}location.reload();});
 $('aboutN').textContent=`${NT} teams in all, ${ND} of them reaching Day 2 (${pct(BASE)})`;document.querySelectorAll('#v-about [data-lang]').forEach(b=>{b.innerHTML=b.innerHTML.replace(/\{NT\}/g,NT).replace(/\{ND\}/g,ND).replace(/\{BASE\}/g,pct(BASE));});
 lab=loadLab().map(mkSlot).filter(Boolean);team=loadTeam();trio=loadTrio();buildRev();fillLists();$('tdEv').innerHTML='<option value="all">'+T('All events')+'</option>'+EVN.map(e=>`<option value="${esc(e)}">${esc(e)}</option>`).join('');$('tdEv').addEventListener('change',e=>{TD.ev=e.target.value;TD.shown=60;renderTD();});$('tdD2').addEventListener('change',e=>{TD.d2=e.target.checked;TD.shown=60;renderTD();});$('tdQ').addEventListener('input',e=>{TD.q=e.target.value;TD.shown=60;renderTD();});$('tdSort').addEventListener('change',e=>{TD.sort=e.target.value;renderTD();});document.querySelectorAll('[data-lang="es"],[data-lang="ja"]').forEach(b=>{b.innerHTML=b.innerHTML.replace('{NT}',NT).replace('{ND}',ND).replace('{BASE}',pct(BASE));});OBS.observe(document.body,{childList:true,subtree:true});$('langSel').addEventListener('change',e=>setLang(e.target.value));
 MOB.observe(document.body,{childList:true,subtree:true});

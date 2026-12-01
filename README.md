@@ -11,7 +11,7 @@ PvPoke rankings CSV    │                 output/Team_Builder_Assistant_-_GL150
 your current workbook ─┘
 ```
 
-1. **Parse events.** Reads every regional listed in `config.json`: teams, placements, Day 2 (placement 9 or better), shadows and moves.
+1. **Parse events.** Reads every regional listed in `config.json`, grouped by season: teams, placements, Day 2 (placement 9 or better), shadows and moves.
 2. **Builds.** Each meta Pokémon uses its most-used regional moveset, and every variant is recorded. Candidates are every Great League Pokémon with PvPoke's recommended moveset (from the rankings CSV).
 3. **Simulate.** About 1.07 million battles (≈40 s): every candidate vs every meta build at 0, 1 and 2 shields. Results are cached in `output/`.
 4. **Analyse.** Duo/trio cores, Day 2 conversion, answers to every core (W / CW / CL / L tiers), counter duos/trios, versatility ranking.
@@ -21,13 +21,19 @@ your current workbook ─┘
 ## Adding the next regional
 
 1. Save the Dracoviz event page as before (team list set to **All**, Usage Stats expanded), using **Save page as → Web page, complete**. Put the `.htm` file in `inputs/`.
-2. Add a line to `config.json` under `"events"`:
-   `{"name": "Sacramento", "file": "your-saved-page.htm", "day2_cutoff": 9}`
+2. Add a line to `config.json` under `"events"`, with the season it belongs to:
+   `{"name": "Sacramento", "file": "your-saved-page.htm", "day2_cutoff": 9, "season": "Daydream Destinations"}`
 3. Put your **latest** workbook in `inputs/` (same file name as in `config.json`).
 4. Run `python run_all.py`.
 5. Use the new `output/` files. Copy the output workbook back into `inputs/` so it's the starting point next time.
 
 **Don't want to run it yourself?** Start a chat with Claude, attach this kit's zip plus the new Dracoviz page and your workbook, and ask it to "run the GL Core Scout kit with this new event". The steps above are all it needs.
+
+## Seasons
+
+`config.json` → `"seasons"` lists the seasons oldest first (now Twilight Trails, then Daydream Destinations), and every event has a `"season"` (an event without one goes in the last season listed). Each season with results is simulated and analysed on its own: cores, answers, Top teams, Trends and the rest use only that season's teams. The website has a season menu in the header; the latest season with results is the default and is built into `index.html`, and older seasons are `seasons/<name>.js` beside it (loaded only when picked; the choice is remembered in the browser). A season with no results yet shows in the menu as "no results yet". To start a new season, add it to the end of `"seasons"`. When publishing, copy `output/website/seasons/` to the site as well as `index.html` and `sw.js`.
+
+The Twilight Trails season ended with Stuttgart (28–29 Nov 2026); Buenos Aires still needs adding (its saved page had no team list).
 
 ## Requirements (only if you run it yourself)
 

@@ -8,7 +8,10 @@ D = [
 ("close loss","derrota ajustada","僅差負け"),("loss","derrota","負け"),("Anti-meta pool","Grupo anti-meta","アンチメタ候補"),
 ("net −20% or better","neto −20% o mejor","収支 −20%以上"),("net −10% or better","neto −10% o mejor","収支 −10%以上"),("net 0% or better","neto 0% o mejor","収支 0%以上"),
 ("Shields and close margin don't affect this tab.","Los escudos y el margen no afectan a esta pestaña.","このタブにはシールドと僅差の設定は影響しません。"),
-("Great League · 2027 regionals · {n} teams · {d} Day 2 · {ev}","Liga Super Ball · Regionales 2027 · {n} equipos · {d} en Día 2 · {ev}","スーパーリーグ · 2027 リージョナル · {n}チーム · Day 2 {d}チーム · {ev}"),
+("Great League · {season} · {n} teams · {d} Day 2 · {ev}","Liga Super Ball · {season} · {n} equipos · {d} en Día 2 · {ev}","スーパーリーグ · {season} · {n}チーム · Day 2 {d}チーム · {ev}"),
+("2027 regionals","Regionales 2027","2027 リージョナル"),
+("no results yet","aún sin resultados","結果はまだありません"),
+("Season","Temporada","シーズン"),
 ("Language","Idioma","言語"),
 # meta cores
 ("The duos and trios players built around at the 2027 regionals, and what answers them. Tap a core for its answers, the moves they resist and a counter duo or trio. Tap any answer to see its rating at each shield count.",

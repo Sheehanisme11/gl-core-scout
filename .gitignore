@@ -5,3 +5,5 @@ site/types.js
 site/pve.js
 __pycache__/
 *.pyc
+site/seasons.js
+site/seasons/

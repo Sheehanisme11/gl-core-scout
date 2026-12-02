@@ -33,7 +33,7 @@ your current workbook ─┘
 
 `config.json` → `"seasons"` lists the seasons oldest first (now Twilight Trails, then Daydream Destinations), and every event has a `"season"` (an event without one goes in the last season listed). Each season with results is simulated and analysed on its own: cores, answers, Top teams, Trends and the rest use only that season's teams. The website has a season menu in the header; the latest season with results is the default and is built into `index.html`, and older seasons are `seasons/<name>.js` beside it (loaded only when picked; the choice is remembered in the browser). A season with no results yet shows in the menu as "no results yet". To start a new season, add it to the end of `"seasons"`. When publishing, copy `output/website/seasons/` to the site as well as `index.html` and `sw.js`.
 
-The Twilight Trails season ended with Stuttgart (28–29 Nov 2026); Buenos Aires still needs adding (its saved page had no team list).
+The Twilight Trails season ended with Buenos Aires (14–15 Nov 2026) and Stuttgart (28–29 Nov 2026).
 
 ## Requirements (only if you run it yourself)
 
